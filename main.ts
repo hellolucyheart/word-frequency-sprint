@@ -35,7 +35,7 @@ const buf = readFileSync(inPrefix + inName);
 const n = buf.length;
 
 // Hash table for words of 4+ letters, in one backing array.
-let cap = 16384;
+let cap = 1024; // small inputs should not pay for a large table
 while (cap < n / 6) cap *= 2;
 let mem = new Int32Array(cap * 4);
 let starts = mem.subarray(0, cap);
