@@ -57,7 +57,6 @@ const shortStart = shortMem.subarray(18278);
 
 function grow() {
   const oldStarts = starts, oldLens = lens, oldCounts = counts, oldHashes = hashes;
-  const oldCap = cap;
   cap *= 2;
   mem = new Int32Array(cap * 4);
   starts = mem.subarray(0, cap);
@@ -81,7 +80,6 @@ function grow() {
   }
   slots = newSlots;
   nslots = m;
-  void oldCap;
 }
 
 let i = 0;
